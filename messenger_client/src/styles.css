@@ -1,0 +1,102 @@
+body {
+  background-color: red !important;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Глубокий черный фон и моноширинный шрифт для вайба терминала */
+body {
+  background-color: #050505;
+  color: #d1d1d1;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+/* Стилизуем все заголовки и зеленые тексты (как на твоем скрине) */
+h1, h2, h3, .status {
+  color: #00ff41; /* Хакерский зеленый для статусов */
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+/* Жесткий минимализм для полей ввода */
+input {
+  background-color: #0a0a0a;
+  color: #ffffff;
+  border: 1px solid #333333;
+  padding: 10px 15px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease-in-out;
+  border-radius: 4px; /* Чуть-чуть скругляем углы */
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+/* Эффект свечения при фокусе (как активное окно) */
+input:focus {
+  border-color: #555555;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.1);
+}
+
+/* Кнопки в стиле Total Black */
+button {
+  background-color: #111111;
+  color: #ffffff;
+  border: 1px solid #444444;
+  padding: 10px 20px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 4px;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+button:hover {
+  background-color: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+/* Зона чата (если обернешь сообщения в div с классом chat-box) */
+.chat-box {
+  flex-grow: 1;
+  border: 1px solid #222222;
+  background-color: #080808;
+  padding: 15px;
+  overflow-y: auto;
+  border-radius: 6px;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Кастомный тонкий скроллбар */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050505; 
+}
+::-webkit-scrollbar-thumb {
+  background: #333; 
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #555; 
+}

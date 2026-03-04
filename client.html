@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Rust E2E Messenger</title>
+    <style>
+        body { background: #121212; color: #0f0; font-family: monospace; padding: 20px; }
+        .box { border: 1px solid #333; padding: 15px; margin-bottom: 15px; }
+        input, button { background: #222; border: 1px solid #555; color: #0f0; padding: 5px; margin: 5px 0; }
+        #chat { height: 200px; overflow-y: scroll; border: 1px dashed #444; padding: 10px; }
+    </style>
+</head>
+<body>
+    <h2>Сервер связи: <span id="status" style="color: red;">ОТКЛЮЧЕН</span></h2>
+
+    <div class="box">
+        <h3>1. Авторизация</h3>
+        <input id="username" type="text" placeholder="Твое имя (например, Alice)">
+        <button onclick="register()">Войти в сеть</button>
+        <p>Мой UUID: <b id="my_id" style="color: #fff;">...</b></p>
+    </div>
+
+    <div class="box">
+        <h3>2. Отправить сообщение</h3>
+        <input id="target_uuid" type="text" placeholder="UUID получателя" style="width: 300px;"><br>
+        <input id="msg_text" type="text" placeholder="Текст сообщения" style="width: 300px;"><br>
+        <button onclick="sendMessage()">Отправить</button>
+    </div>
+
+    <div class="box">
+        <h3>3. Входящие сообщения</h3>
+        <div id="chat"></div>
+    </div>
+
+    <script>
+        const ws = new WebSocket("ws://127.0.0.1:8080/ws");
+        const chat = document.getElementById('chat');
+        const log = (msg) => chat.innerHTML += `<div>${msg}</div>`;
+
+        ws.onopen = () => document.getElementById('status').style.color = 'lime';
+        ws.onopen = () => document.getElementById('status').innerText = 'ПОДКЛЮЧЕН';
+
+        ws.onmessage = (e) => {
+            const data = JSON.parse(e.data);
+            if (data.type === "Registered") {
+                document.getElementById('my_id').innerText = data.id;
+                log(`<i>✅ Система: Вы зарегистрированы.</i>`);
+            } else if (data.type === "NewMessage") {
+                // Превращаем байты обратно в текст (имитация расшифровки)
+                const text = new TextDecoder().decode(new Uint8Array(data.payload));
+                log(`<b>📩 Входящее:</b> ${text}`);
+            }
+        };
+
+        function register() {
+            const name = document.getElementById('username').value;
+            ws.send(JSON.stringify({
+                type: "Register",
+                username: name,
+                public_key: [1, 2, 3] // Фейковый ключ
+            }));
+        }
+
+        function sendMessage() {
+            const to = document.getElementById('target_uuid').value;
+            const text = document.getElementById('msg_text').value;
+            
+            // Превращаем текст в байты для отправки
+            const payload = Array.from(new TextEncoder().encode(text));
+            
+            ws.send(JSON.stringify({
+                type: "Send",
+                to: to,
+                payload: payload,
+                nonce: [0, 0, 0] // Фейковый nonce
+            }));
+            log(`<b>📤 Отправлено:</b> ${text}`);
+        }
+    </script>
+</body>
+</html>

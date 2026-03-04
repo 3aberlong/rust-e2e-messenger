@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<body style="background: #1a1a1a; color: #0f0; font-family: monospace; padding: 20px;">
+    <h2>Messenger Debug Console</h2>
+    <button onclick="register()">1. Зарегистрировать Алису</button>
+    <pre id="log"></pre>
+
+    <script>
+        const ws = new WebSocket("ws://127.0.0.1:8080/ws");
+        const log = (msg) => document.getElementById('log').innerText += msg + '\n';
+
+        ws.onmessage = (e) => log("📥 ОТВЕТ: " + e.data);
+        ws.onopen = () => log("🚀 Соединение установлено!");
+
+        function register() {
+            const msg = {
+                type: "Register",
+                username: "Alice",
+                public_key: [10, 20, 30, 40, 50] // Имитация публичного ключа
+            };
+            ws.send(JSON.stringify(msg));
+            log("📤 ОТПРАВЛЕНО: Регистрация Alice");
+        }
+    </script>
+</body>
+</html>
